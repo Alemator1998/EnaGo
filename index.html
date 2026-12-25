@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fffdf7" />
+    <script>
+      // Apply the saved palette before the first paint, including offline.
+      window.applyTikoTheme = function (mode) {
+        const dark = mode === "dark" || (mode !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        const tone = dark ? "dark" : "light";
+        document.documentElement.dataset.theme = tone;
+        document.documentElement.style.colorScheme = dark ? "dark" : "only light";
+        document.querySelector('meta[name="theme-color"]').content = dark ? "#171c2b" : "#fffdf7";
+      };
+      let initialMode;
+      try { initialMode = JSON.parse(localStorage.getItem("tiko1"))?.theme; } catch {}
+      window.applyTikoTheme(initialMode);
+    </script>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2716%27 fill=%27%23154a44%27/%3E%3Cpath d=%27M24 8L19 19L8 24L13 13Z%27 fill=%27%23ffb677%27/%3E%3C/svg%3E" />
+    <title>tiko • ისწავლე ინგლისური</title>
+  </head>
+  <body style="margin: 0">
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <defs><filter id="lift" color-interpolation-filters="sRGB">
+        <feComponentTransfer>
+          <feFuncR type="gamma" amplitude="1" exponent="0.67"/>
+          <feFuncG type="gamma" amplitude="1" exponent="0.67"/>
+          <feFuncB type="gamma" amplitude="1" exponent="0.67"/>
+        </feComponentTransfer>
+      </filter></defs>
+    </svg>
+    <div id="root"></div>
+    <script type="module" src="/src.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,396 @@
+
+:root {
+  --blue: #9d2b32;
+  --ink: #392d30;
+  --border: #eae1d4;
+}
+body,
+.side {
+  background: #fffdf7;
+}
+.brand,
+.brand svg,
+.chapter strong,
+.hint,
+.link,
+.guide,
+.guide:hover {
+  color: #952630;
+}
+.tabs {
+  background: #efe6d6;
+}
+.tabs button[aria-pressed="true"],
+.filters button.active,
+.primary {
+  background: #ac3037;
+  color: white;
+  box-shadow: 0 4px #79212c;
+}
+.primary:hover:not(:disabled) {
+  background: #c33b3c;
+}
+nav button.chosen,
+.chosen,
+button.chosen {
+  background: #ffebd9;
+  color: #98252d;
+}
+nav button .art,
+.stats button .art {
+  width: 34px !important;
+}
+.guide {
+  border: 2px solid #ead6b8;
+  box-shadow: 0 2px #e2ccaa;
+}
+.journey {
+  height: clamp(600px, 151cqw, 1080px);
+  overflow: hidden;
+}
+.realm1 {
+  filter: saturate(0.9) sepia(0.14);
+}
+.realm2 {
+  filter: hue-rotate(-10deg);
+}
+.realm3 {
+  filter: saturate(0.8) hue-rotate(10deg);
+}
+.realm4 {
+  filter: sepia(0.23) saturate(1.23);
+}
+.place {
+  background: #932735;
+  color: white;
+  border: 2px solid #ffd37d;
+  box-shadow: 0 3px #581b25;
+}
+.guideFox,
+.guideBird,
+.treasure {
+  position: absolute;
+  translate: -50% -50%;
+  filter: drop-shadow(0 5px 2px #59451055);
+}
+.guideFox {
+  width: 21%;
+  left: 71%;
+  top: 49%;
+  display: block;
+}
+.guideFox .heroArt {
+  width: 100%;
+  display: block;
+  animation: sway 3s ease-in-out infinite;
+  transform-origin: bottom;
+}
+.guideFox > span:first-child,
+.current .tag {
+  background: #fffdf5;
+  box-shadow: 0 4px #58330b38;
+  color: #86242b;
+  font-weight: 900;
+  font-size: clamp(12px, 2.65cqw, 19px);
+  border-radius: 14px;
+  white-space: nowrap;
+  padding: 8px 12px;
+}
+.guideFox > span:first-child {
+  position: absolute;
+  bottom: 102%;
+  left: 50%;
+  translate: -50% 0;
+}
+.guideBird {
+  width: 15%;
+  left: 29%;
+  top: 69%;
+  animation: fly 3s ease-in-out infinite;
+}
+.treasure {
+  width: 16%;
+  left: 54%;
+  top: 63%;
+}
+.treasure.ready {
+  animation: fly 1.5s infinite;
+  filter: drop-shadow(0 0 9px yellow);
+}
+.taken svg {
+  position: absolute;
+  color: white;
+  background: green;
+  border-radius: 50%;
+  right: 0;
+  bottom: 0;
+}
+.stop {
+  width: clamp(50px, 14cqw, 98px);
+}
+.stop .marker {
+  background: linear-gradient(white, #ced9e5);
+  box-shadow:
+    0 6px #9badb6,
+    0 9px 7px #43280045;
+  border: none;
+  color: #879eb2;
+}
+.stop .marker svg {
+  width: 43%;
+  height: 43%;
+}
+.stop.done .marker {
+  background: linear-gradient(#96ef43, #44bf1c);
+  color: white;
+  box-shadow: 0 6px #329715;
+}
+.stop.current .marker {
+  background: linear-gradient(#ffe648, #ffa000);
+  box-shadow:
+    0 6px #e58800,
+    0 8px 8px #452a0055;
+  color: white;
+  outline: 3px solid white;
+  outline-offset: 6px;
+  animation: glow 2s infinite;
+}
+.current .marker svg {
+  width: 54%;
+  height: 54%;
+  filter: drop-shadow(0 3px 0 #e79000);
+}
+.stop:not(.current) .tag {
+  display: none;
+}
+.stop.current .tag {
+  left: calc(100% + 16px);
+  right: auto;
+}
+.stop.current.west .tag {
+  right: calc(100% + 16px);
+  left: auto;
+}
+.stop.current.west:first-of-type .tag {
+  right: auto;
+}
+@keyframes glow {
+  50% {
+    outline-offset: 9px;
+    filter: brightness(1.1);
+  }
+}
+@keyframes fly {
+  50% {
+    transform: translateY(-7px) rotate(4deg);
+  }
+}
+@keyframes sway {
+  50% {
+    transform: rotate(-4deg);
+  }
+}
+@media (max-width: 650px) {
+  nav button .art {
+    width: 28px !important;
+  }
+  .stats button .art {
+    width: 26px !important;
+  }
+  .guideFox > span:first-child,
+  .current .tag {
+    padding: 6px 8px;
+  }
+  .place {
+    font-size: 11px;
+  }
+}
+.journey:has(.stop.current:not(.west)) .guideFox {
+  top: 56%;
+  left: 73%;
+  width: 18%;
+}
+.journey:has(.stop.current:not(.west)) .guideFox > span:first-child {
+  display: none;
+}
+.journey:has(.stop.current:not(.west)) .current .tag {
+  font-size: clamp(11px, 2.2cqw, 16px);
+  padding: 7px;
+}
+.journey:has(.stop.current:not(.west)) .current {
+  z-index: 2;
+}
+@media (max-width: 510px) {
+  .journey:has(.stop.current:not(.west)) .guideFox {
+    top: 42%;
+    left: 76%;
+  }
+  .journey:has(.stop.current:nth-of-type(5)) .guideFox {
+    top: 54%;
+  }
+}
+.guideBird,
+.treasure.ready {
+  animation: none;
+}
+.guideBird .art {
+  animation: fly 3s ease-in-out infinite;
+}
+.treasure.ready .art {
+  animation: fly 1.5s infinite;
+}
+
+.art {
+  vertical-align: middle;
+  transition:
+    scale 0.2s,
+    rotate 0.2s;
+}
+.guideFox {
+  width: 28%;
+  top: 49%;
+  left: 71%;
+}
+.guideBird {
+  width: 21%;
+  left: 28%;
+}
+.guideFox > span:first-child {
+  bottom: 101%;
+  border: 1px solid #f4c478;
+}
+.treasure {
+  width: 17%;
+}
+.guide {
+  padding: 8px;
+}
+nav button .art {
+  width: 39px !important;
+}
+nav button.chosen {
+  background: linear-gradient(#ffeed1, #ffe3b4);
+  border-color: #e9bb70;
+  box-shadow: 0 2px #d9a459;
+}
+nav .art,
+.stats .art,
+.summary .heroArt,
+.inside .heroArt {
+  filter: drop-shadow(0 2px 1px #50220629);
+}
+button:hover > .art {
+  scale: 1.08;
+  rotate: -4deg;
+}
+button:active > .art {
+  scale: 0.92;
+}
+.stop .marker,
+.stop.current .marker,
+.stop.done .marker {
+  border: 3px solid transparent;
+  background:
+    linear-gradient(#54657b, #273954) padding-box,
+    linear-gradient(#fff3ad, #c38027 52%, #fdd068) border-box;
+  box-shadow:
+    inset 0 0 0 2px #35201e80,
+    0 5px #74401a,
+    0 7px 6px #43280060;
+  color: #ffe196;
+  position: relative;
+}
+.stop .marker::before {
+  content: "";
+  inset: 5%;
+  position: absolute;
+  border: 1px dashed #ffe59d80;
+  border-radius: 50%;
+}
+.stop.current .marker {
+  background:
+    linear-gradient(#ffca37, #eb7506) padding-box,
+    linear-gradient(#fff9c4, #e69a12, #ffe79a) border-box;
+  box-shadow:
+    inset 0 0 0 2px #bc620a,
+    0 5px #a44e11,
+    0 8px 9px #592b0290;
+  color: white;
+}
+.stop.done .marker {
+  background:
+    linear-gradient(#8cd440, #32972c) padding-box,
+    linear-gradient(#fff9c4, #e69a12, #ffe79a) border-box;
+  color: white;
+}
+.marker svg {
+  filter: drop-shadow(0 2px 1px #59261385);
+}
+.stop .marker .art {
+  position: relative;
+}
+.inside {
+  background: linear-gradient(155deg, #fffdf6, #fff7e6);
+  border: 3px double #dbad62;
+  border-radius: 16px;
+}
+dialog {
+  border: 2px solid #935120;
+}
+.inside .primary,
+.primary:not(:disabled) {
+  background: linear-gradient(#cd4042, #a21b2b);
+  border: 1px solid #7d1d22;
+  box-shadow:
+    inset 0 2px #fa9b68,
+    0 4px #681623;
+}
+.lesson footer.good .primary {
+  background: linear-gradient(#369a68, #146944);
+  border-color: #185239;
+  box-shadow:
+    inset 0 2px #89d9a2,
+    0 4px #134432;
+}
+.summary .item20 {
+  animation: rejoice 0.65s ease-out both;
+}
+@keyframes rejoice {
+  0% {
+    transform: translateY(26px) rotate(-14deg);
+    opacity: 0.25;
+  }
+  55% {
+    transform: translateY(-14px) rotate(5deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@media (max-width: 650px) {
+  nav button .art {
+    width: min(8.7vw, 35px) !important;
+  }
+  .stats button .art {
+    width: 29px !important;
+  }
+  .guide {
+    padding: 5px 7px;
+  }
+}
+.chapter .guide .art {
+  display: inline-block;
+}
+.stats .flag {
+  outline: 2px solid #dcab55;
+  box-shadow: 0 3px 0 #925222;
+  border-radius: 7px;
+}
+.stats .flag i {
+  border-radius: 5px 0 0 0;
+}
+@media (max-width: 1080px) {
+  .brand .art {
+    width: 35px !important;
+  }
+}

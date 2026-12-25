@@ -1,0 +1,292 @@
+.themePicker {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 6px;
+  margin: 18px 0;
+  gap: 3px;
+  min-width: 0;
+}
+.themePicker legend {
+  padding: 0 8px;
+  font-weight: 700;
+}
+.themePicker button {
+  flex: 1;
+  padding: 10px 5px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+.themePicker [aria-pressed="true"] {
+  background: #a62935;
+  color: white;
+}
+.current .tag:before {
+  background: inherit;
+  box-shadow: none;
+}
+:root[data-theme="dark"] {
+  --ink: #fff4dc;
+  --muted: #bcc6dc;
+  --border: #41495e;
+  --blue: #ffd384;
+  --paper: #111522;
+  --surface: #1d2436;
+  --raised: #292f43;
+  --gold: #ffd384;
+  background: var(--paper);
+  color: var(--ink);
+}
+[data-theme="dark"] body,
+[data-theme="dark"] .lesson footer:not(.good, .bad) {
+  background: var(--paper);
+}
+[data-theme="dark"] :is(.side, .panel, .shell > .right, dialog) {
+  background: var(--surface);
+}
+@media (min-width: 1081px) {
+  [data-theme="dark"] .shell > .right {
+    background: transparent;
+  }
+}
+[data-theme="dark"] :is(.side, .shell > .right) {
+  border-color: #484357;
+}
+[data-theme="dark"]
+  :is(
+    .stats button:nth-child(n),
+    .word > span,
+    .lesson header span,
+    nav button,
+    .settings,
+    .option,
+    .tile,
+    input,
+    .filters button,
+    .tabs button
+  ) {
+  color: var(--ink);
+}
+[data-theme="dark"]
+  :is(
+    p,
+    small,
+    .muted,
+    .week,
+    .more,
+    .progress strong,
+    .close,
+    .word button[aria-pressed="false"],
+    .lesson header
+  ) {
+  color: var(--muted);
+}
+[data-theme="dark"]
+  :is(
+    .brand,
+    .chapter strong,
+    .hint,
+    .link,
+    .speaker,
+    .guide,
+    .week .today,
+    .lesson article small,
+    .word button[aria-pressed="true"],
+    a,
+    .wordlist summary
+  ) {
+  color: var(--gold);
+}
+[data-theme="dark"] .tabs {
+  background: #242b40;
+}
+[data-theme="dark"] .tabs button:not([aria-pressed="true"]) {
+  color: #c1cbdf;
+}
+[data-theme="dark"]
+  :is(
+    .tabs button[aria-pressed="true"],
+    .themePicker button[aria-pressed="true"],
+    .filters button.active
+  ) {
+  background: linear-gradient(#c63b49, #9e2232);
+  box-shadow:
+    inset 0 0 0 1px #e96961,
+    0 2px #5f101d;
+  color: white;
+}
+[data-theme="dark"]
+  :is(
+    .tabs button:hover:not([aria-pressed="true"]),
+    .filters button:hover:not(.active),
+    .row:hover:not(:disabled),
+    nav button:hover,
+    .settings:hover,
+    .tile:hover:not(:disabled),
+    .lesson article .option:hover:not(:disabled)
+  ) {
+  background: #364057;
+}
+[data-theme="dark"]
+  :is(
+    .guide,
+    .search,
+    .filters button:not(.active),
+    .tile,
+    .lesson article .option,
+    .bubble .speaker,
+    .week span,
+    .bar,
+    .switch:not(.on),
+    input
+  ) {
+  background: var(--raised);
+  border-color: var(--border);
+}
+[data-theme="dark"]
+  :is(.guide, .row, .option, input, .tile, .primary:disabled) {
+  box-shadow: 0 2px #090d16;
+}
+[data-theme="dark"] .guide {
+  border-color: #8e7450;
+}
+[data-theme="dark"] :is(.search input, .levelbox .row) {
+  background: transparent;
+  box-shadow: none;
+}
+[data-theme="dark"] input::placeholder {
+  color: #b4bed1;
+}
+[data-theme="dark"]
+  :is(
+    .chosen,
+    nav button.chosen,
+    button.chosen,
+    .lesson article .option.chosen,
+    .week .today span
+  ) {
+  color: #ffe2a0;
+  background: #493527;
+  border-color: #cd9d52;
+  box-shadow: 0 2px #120f14;
+}
+[data-theme="dark"] .inside {
+  background: linear-gradient(150deg, #262e42, #171c2b);
+  border-color: #88683b;
+}
+[data-theme="dark"] dialog {
+  border-color: #b18851;
+}
+[data-theme="dark"] dialog::backdrop {
+  background: #040711aa;
+}
+[data-theme="dark"] .week span.lit,
+[data-theme="dark"] .switch.on {
+  background: #167668;
+  color: white;
+}
+[data-theme="dark"] .primary:disabled {
+  background: #343c50;
+  color: #c1cada;
+  border-color: #424b5d;
+}
+[data-theme="dark"] .lesson article .option.matched {
+  background: #161b28;
+  color: transparent;
+  border-color: transparent;
+}
+[data-theme="dark"] .lesson article .option.incorrect,
+[data-theme="dark"] .lesson footer.bad {
+  background: #482432;
+  color: #ffbdbe;
+  border-color: #ab5560;
+}
+[data-theme="dark"] .lesson footer.good,
+[data-theme="dark"] .gift.ready {
+  background: #133d36;
+  color: #99f6cf;
+  border-color: #33796b;
+}
+[data-theme="dark"] .feedback span {
+  background: #111522;
+}
+[data-theme="dark"] .leave {
+  color: #ff9c9e;
+}
+[data-theme="dark"] .lesson .bar i,
+[data-theme="dark"] .bar i {
+  background: #53c7ac;
+}
+[data-theme="dark"] .journey {
+  color-scheme: only light;
+  box-shadow: 0 0 0 1px #9d7950;
+}
+[data-theme="dark"] :is(.guideFox > span:first-child, .current .tag) {
+  background: #261b29;
+  color: #ffdf95;
+  box-shadow: 0 2px 0 #9b652a;
+}
+[data-theme="dark"] .current .tag:before {
+  background: #261b29;
+}
+[data-theme="dark"] :focus-visible {
+  outline: 3px solid #ffce78;
+  outline-offset: 2px;
+}
+[data-theme="dark"] .tile.used {
+  color: transparent;
+  background: #161b28;
+  border-color: transparent;
+}
+
+/* Keep artwork separate from backgrounds recolored by browser night modes. */
+.landscape,
+.art img {
+  position: absolute;
+  pointer-events: none;
+  max-width: none;
+  user-select: none;
+}
+.landscape {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  border-radius: inherit;
+}
+.art {
+  position: relative;
+  overflow: hidden;
+}
+.journey .current .tag::before {
+  content: none;
+}
+.journey .boost {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 42px;
+  height: 42px;
+  background: #211933eb;
+  color: #ffe18f;
+  border: 2px solid #ffe2a0;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px #2b140b66;
+}
+.journey .boost[aria-pressed="true"] {
+  color: #532700;
+  background: #ffcf59;
+  border-color: white;
+}
+[data-boost="on"] :is(.landscape, .art img, .flag) {
+  filter: url(#lift) saturate(1.15);
+}
+[data-boost="on"] .stop .marker {
+  filter: url(#lift);
+}
+[data-boost="on"] .marker .art img {
+  filter: none;
+}
+[data-boost="on"] .stop.current .marker {
+  animation: none;
+}
