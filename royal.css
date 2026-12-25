@@ -1,0 +1,274 @@
+:root {
+  --ruby: linear-gradient(#be323b, #78071c 82%);
+  --gilt: #e9b55c;
+  --ivory: linear-gradient(115deg, #ffe5ad, #fff8e6 44%, #ffe8bc);
+  --paper: #fff5df;
+  --surface: #ffefd1;
+  --border: #d9b378;
+  --ink: #441e14;
+  --blue: #891a27;
+}
+:root[data-theme="dark"] {
+  --paper: #210e14;
+  --surface: #381821;
+  --raised: #4c2129;
+  --ink: #ffefd2;
+  --muted: #dfbda4;
+  --border: #80503c;
+  --blue: #ffd28c;
+}
+html body {
+  background: var(--paper);
+  color: var(--ink);
+}
+html body :is(.side, .shell > .right .stats, .stats, nav) {
+  background: linear-gradient(100deg, #39030c, #740e1c, #420510);
+  color: #fff1cc;
+  border-color: #cb9144;
+}
+body .shell :is(.brand, .miniBrand, .stats button, nav button, .settings) {
+  color: #ffe7b3;
+}
+body .shell nav button.chosen,
+body .shell .tabs button[aria-pressed="true"],
+body .primary:not(:disabled) {
+  color: #fff3cd;
+  background: var(--ruby);
+  border: 1px solid #ffce73;
+  box-shadow:
+    inset 0 0 0 2px #701323,
+    0 3px #540916;
+}
+body .shell :is(.tabs, .row, .panel, .quest, .search, .guide, .avatars button),
+body dialog {
+  background-color: var(--surface);
+  border-color: var(--border);
+}
+body .shell :is(.row.chosen, .avatars .chosen) {
+  background: #831024;
+  color: #fff1c4;
+  border-color: var(--gilt);
+}
+body .shell :is(.chapter strong, .link, .speaker, .sub h1) {
+  color: var(--blue);
+}
+body .shell .journey,
+.hall {
+  border: 3px double var(--gilt);
+  box-shadow: 0 3px 9px #46130d44;
+}
+.hall {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  aspect-ratio: 4.4;
+  margin: 12px 0 20px;
+}
+.hall img {
+  position: absolute;
+  left: -21%;
+  width: 142%;
+  height: 600%;
+  max-width: none;
+}
+.hall:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    #ffdf9144 50%,
+    transparent 62%
+  );
+  animation: glint 1.3s ease-out both;
+}
+@keyframes glint {
+  from {
+    translate: -75%;
+  }
+  to {
+    translate: 75%;
+  }
+}
+body .sub h1 {
+  text-align: center;
+  margin: 0;
+  text-wrap: balance;
+}
+.sub h1:before,
+.sub h1:after {
+  content: " ❖ ";
+  color: #c58a39;
+  font-size: 0.65em;
+}
+body .shell .bar i {
+  background: linear-gradient(#ffdf77, #c97819);
+}
+body .shell .bar {
+  background: #71372140;
+}
+body dialog {
+  border: 3px double #c38942;
+}
+body .lesson.questLesson,
+body .summary {
+  background: #38040b var(--velvet) center/ min(100%, 820px) 100% no-repeat;
+  color: #fff2cf;
+  --ink: #fff1cf;
+  --accent: #ffdd96;
+  --frame: #ca8a37;
+  --soft: #540c19;
+  --edge: #c38b45;
+  --drop: #380407;
+  --focus: #75232a;
+  --line: #ffd372;
+}
+body .lesson.questLesson header {
+  width: min(76%, 600px);
+  color: #fff2c5;
+  gap: 8px;
+}
+:root body .lesson.questLesson header button {
+  color: #ffe6b1;
+}
+:root body .lesson.questLesson article {
+  width: min(90%, 580px);
+  padding-top: 5px;
+}
+:root body .lesson.questLesson article h1 {
+  color: #fff5de;
+  text-shadow: 0 2px #300;
+  font-size: clamp(19px, 5.3vw, 27px);
+}
+:root body .lesson.questLesson .standard,
+:root body .lesson.questLesson .hint {
+  background: var(--ivory);
+  color: #691620;
+  border: 2px solid #d19946;
+  box-shadow:
+    inset 0 0 0 2px #ffefbc,
+    0 3px #440409;
+}
+:root body .lesson.questLesson article .standard small {
+  color: #691620;
+  text-shadow: none;
+}
+:root body .lesson.questLesson .scene {
+  border-radius: 45% 45% 10px 10px / 21% 21% 10px 10px;
+  min-height: clamp(145px, 25svh, 225px);
+}
+:root body .lesson.questLesson .scene .mentor {
+  right: 0;
+}
+body
+  .questLesson
+  article
+  button.option:not(.chosen, .rightAnswer, .matched, .incorrect),
+:root body .lesson.questLesson article :is(.tile:not(.used), input) {
+  background: var(--ivory);
+  color: #421c10;
+  border: 2px solid #e5ac52;
+  box-shadow:
+    inset 0 0 0 1px #a46030,
+    inset 0 0 0 4px #fff4cd,
+    0 3px #350309;
+  border-radius: 14px;
+}
+:root body .lesson.questLesson input::placeholder {
+  color: #84533e;
+}
+:root body .lesson.questLesson .option:not(.chosen) i:empty {
+  border-color: #973424;
+}
+:root body .lesson.questLesson article button.option.chosen {
+  background: #882135;
+  color: #fff5c8;
+}
+:root body .lesson.questLesson article button.option:is(.rightAnswer, .matched) {
+  background: linear-gradient(120deg, #e89b29, #ffe18c, #f8b947);
+  color: #491b07;
+  border-color: #fff1a7;
+}
+body .lesson.questLesson footer:not(.good, .bad) {
+  background: transparent;
+  border: 0;
+  position: static;
+}
+:root body .lesson.questLesson footer:not(.good, .bad) > div {
+  width: min(76%, 600px);
+}
+:root body .lesson.questLesson footer .primary:disabled {
+  opacity: 1;
+  background: linear-gradient(#941623, #590615);
+  border: 1px solid #d59548;
+  color: #e3bf9b;
+  box-shadow:
+    inset 0 0 0 3px #5e0a12,
+    0 3px #35020a;
+}
+:root body .lesson.questLesson footer {
+  padding-bottom: calc(25px + env(safe-area-inset-bottom));
+}
+:root body .lesson.questLesson .hint {
+  margin-top: 12px;
+}
+@media (max-height: 730px) {
+  body .questLesson .scene {
+    min-height: 134px;
+  }
+  body .questLesson article h1 {
+    margin-bottom: 10px;
+  }
+}
+body .lesson.questLesson header {
+  width: min(68%, 560px);
+}
+:root body .lesson.questLesson header span {
+  color: #ffe5aa;
+}
+:root body .lesson.questLesson .scene .bubble {
+  color: #421a0c;
+}
+:root body .lesson.questLesson .scene .bubble strong[lang="en"] {
+  font-family: Georgia, serif;
+}
+:root body .lesson.questLesson article .pairs .scene,
+:root body .lesson.questLesson .pairs .scene {
+  min-height: clamp(105px, 15svh, 145px);
+}
+:root body .lesson.questLesson:is(.build, .type) footer:not(.good, .bad) {
+  position: sticky;
+  background: #460712;
+  border-top: 1px solid #c08945;
+}
+body .shell .filters button:not(.active) {
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+body .shell .row.chosen small {
+  color: #ffe0a9;
+}
+body .shell .stats {
+  border-bottom: 1px solid #be8136;
+}
+body .shell nav {
+  border-top: 1px solid #be8136;
+}
+:root body .lesson.questLesson article .option:not(.columns *) {
+  transition:
+    box-shadow 0.2s,
+    transform 0.15s;
+}
+:root body .lesson.questLesson article .option:active {
+  transform: translateY(2px);
+}
+@media (max-width: 355px) {
+  body .lesson.questLesson header {
+    gap: 4px;
+    width: 70%;
+  }
+}
+body .summary :is(p,h1,.totals div){color:#ffe8b5}
+:root body .lesson.questLesson article .option:not(.chosen,.matched,.incorrect,.rightAnswer):hover{background:var(--ivory);box-shadow:inset 0 0 0 2px #bd7530}

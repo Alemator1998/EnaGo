@@ -34,6 +34,7 @@ import {
 } from "./data";
 import {
   Art,
+  asset,
   Bar,
   Speaker,
   Modal,
@@ -59,6 +60,11 @@ import "./adult.css";
 import "./kingdom.css";
 import "./theme.css";
 import "./lesson.css";
+import "./royal.css";
+document.documentElement.style.setProperty(
+  "--velvet",
+  "url(" + asset("/velvet.webp") + ")",
+);
 const menu = [
   "სწავლა",
   "ვარჯიში",
@@ -600,6 +606,13 @@ function App() {
           სწავლა
         </button>
         <h1>{menu[page]}</h1>
+        <div className="hall" key={page}>
+          <img
+            alt=""
+            src={asset("/halls.webp")}
+            style={{ top: -100 * [0, 1, 3, 2, 4, 5, 0][page] + "%" }}
+          />
+        </div>
         {page === 6 && <Dictionary {...{ u, update, review }} />}
         {page === 1 && (
           <>
