@@ -1,3 +1,4 @@
+import { WordIcon } from "./WordIcon";
 import { badges } from "./badges";
 import React, { useState, useMemo } from "react";
 import {
@@ -42,6 +43,7 @@ export function Words({ ids, u, update }) {
         return (
           <div className="word" key={id}>
             <Speaker i={id} />
+            <WordIcon word={english[id]} />
             <div>
               <b lang="en">{english[id]}</b>
               <small>{ipa[id]}</small>

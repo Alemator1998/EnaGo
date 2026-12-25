@@ -1,3 +1,4 @@
+import { WordIcon } from "./WordIcon";
 import React, { useState, useEffect } from "react";
 import { Volume2, X, Check, Lightbulb, ArrowRight, Turtle } from "lucide-react";
 import {
@@ -223,15 +224,28 @@ export default function Lesson({ game, u, update, finish, returnHome }) {
       </header>
       <article key={queue.length + "-" + id} className={pair ? "pairs" : ""}>
         <div className="chapterLine">
-          <Art i={14} size={25} />
-          <small>
-            {level} · {q.retry ? "კიდევ სცადე" : game.title}
-          </small>
+          <div className="standard">
+            <Art i={14} size={25} />
+            <small>
+              {level} · {q.retry ? "კიდევ სცადე" : game.title}
+            </small>
+          </div>
         </div>
         <h1>{titles[type]}</h1>
         <div style={{ pointerEvents: outcome ? "none" : "auto" }}>
           <div className={"scene " + (id >= 5000 ? "storyScene" : "")}>
             <img className="mountains" alt="" src={asset("/kingdom.png")} />
+            <div className="embers" aria-hidden="true">
+              {Array.from({ length: 10 }, (_, i) => (
+                <i
+                  key={i}
+                  style={{
+                    left: 3 + i * 9.8 + "%",
+                    animationDelay: -i * 0.83 + "s",
+                  }}
+                />
+              ))}
+            </div>
             <div className="mentor">
               <Art
                 i={outcome === "good" ? 20 : listen ? 19 : pair ? 21 : 18}
@@ -273,7 +287,16 @@ export default function Lesson({ game, u, update, finish, returnHome }) {
                     </button>
                   </div>
                 ) : (
-                  <div className="bubble">
+                  <div
+                    className={
+                      read && id < 5000 && english[id].length >= 9
+                        ? "bubble longWord"
+                        : "bubble"
+                    }
+                    style={
+                      read ? { "--letters": english[id].length } : undefined
+                    }
+                  >
                     {(input || read) && id < 5000 && <Speaker i={id} />}
                     <div>
                       <strong lang={read ? "en" : "ka"}>
@@ -319,6 +342,7 @@ export default function Lesson({ game, u, update, finish, returnHome }) {
                         disabled={matches.includes(n) || !!outcome}
                         onClick={() => choose(col, n)}
                       >
+                        {matches.includes(n) && <WordIcon word={english[n]} />}
                         {(col ? ka : english)[n]}
                       </button>
                     );
@@ -387,6 +411,7 @@ export default function Lesson({ game, u, update, finish, returnHome }) {
                       if (!read && !listen) say(n);
                     }}
                   >
+                    <WordIcon word={english[n]} />
                     <span>{i + 1}</span>
                     <b lang={read ? "ka" : "en"}>{read ? ka[n] : english[n]}</b>
                     <i aria-hidden="true">
@@ -413,6 +438,7 @@ export default function Lesson({ game, u, update, finish, returnHome }) {
         <div>
           {outcome && (
             <div className="feedback" role="status">
+              {!pair && <WordIcon word={english[id]} />}
               <span>{outcome === "good" ? <Check /> : <X />}</span>
               <div>
                 <h2>{title}</h2>

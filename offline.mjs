@@ -9,10 +9,18 @@ const asURL = (file, type) =>
   fs.readFileSync(path.join(dir, file)).toString("base64");
 const media = {};
 for (const name of fs.readdirSync("public", { recursive: true })) {
-  if (name.endsWith(".wav") || name.endsWith(".png")) {
+  if (
+    name.endsWith(".wav") ||
+    name.endsWith(".png") ||
+    name.endsWith(".webp")
+  ) {
     media["/" + name.replaceAll("\\", "/")] = asURL(
       name,
-      name.endsWith(".wav") ? "audio/wav" : "image/png",
+      name.endsWith(".wav")
+        ? "audio/wav"
+        : name.endsWith(".webp")
+          ? "image/webp"
+          : "image/png",
     );
   }
 }
