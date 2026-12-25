@@ -290,3 +290,19 @@
 [data-boost="on"] .stop.current .marker {
   animation: none;
 }
+
+.miniBrand { display: none }
+@media (min-width:1081px) {
+  .side .brand { font-size: 39px; margin-left: 4%; letter-spacing: -2px }
+}
+@media (max-width:1080px) {
+  .miniBrand { display:inline; font-size:21px; font-weight:1000; letter-spacing:-1px; color:var(--blue); margin-right:4px }
+  .stats { gap:4px; }
+  .stats button { gap:3px }
+}
+@media (max-width:380px), (min-width:921px) and (max-width:1080px) {
+  .stats { padding-inline:9px }
+  .miniBrand { font-size:18px }
+  .stats .flag { width:24px;height:18px }
+  .stats button:nth-child(n) {font-size:15px}
+}

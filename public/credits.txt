@@ -1,4 +1,4 @@
-Tiko • English for Georgian speakers
+EnaGo • English for Georgian speakers
 Vocabulary edition 2
 
 The editable translations and approximated levels are available in words.tsv alongside this file or via the profile menu. The ordering, selection, translations, pronunciation encodings and difficulty groupings have been adapted for this course. The levels are a learning aid and do not indicate a certified CEFR result.
@@ -20,7 +20,7 @@ Lesson clustering used GloVe vectors by Pennington, Socher and Manning, Stanford
 
 English to Georgian Dictionary for Kindle e-Readers by Shako Gegia
 https://github.com/shakogegia/english_georgian_dictionary_kindle
-Selected translations with Tiko corrections and additions, available under GPL v3 in words.tsv.
+Selected translations with EnaGo corrections and additions, available under GPL v3 in words.tsv.
 
 IPA Dict by dohliam (US English)
 https://github.com/open-dict-data/ipa-dict

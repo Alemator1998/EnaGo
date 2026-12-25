@@ -356,7 +356,8 @@ function App() {
   function stats() {
     return (
       <div className="stats">
-        <button onClick={() => show("language")} aria-label="ინგლისური">
+        <button onClick={() => show("language")} aria-label="EnaGo • ინგლისური">
+          <span className="miniBrand">EnaGo</span>
           <span className="flag">
             <i />
           </span>
@@ -781,7 +782,7 @@ function App() {
               ·{" "}
               <a
                 href={window.tikoMedia?.["/words.tsv"] || "/words.tsv"}
-                download="Tiko.tsv"
+                download="EnaGo.tsv"
               >
                 სიტყვების ჩამოტვირთვა
               </a>
@@ -810,7 +811,7 @@ function App() {
         <div className="side">
           <button className="brand" onClick={() => go(0)}>
             <Art i={14} size={47} />
-            tiko
+            EnaGo
           </button>
           <nav>
             {[0, 6, 1, 3, 2, 4, 5]

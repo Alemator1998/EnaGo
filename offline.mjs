@@ -48,4 +48,4 @@ html = html
       read(src[1]).replace(/<\/script/gi, "<\\/script") +
       "</script>",
   );
-fs.writeFileSync("Tiko.html", html);
+fs.writeFileSync("EnaGo.html", html);
