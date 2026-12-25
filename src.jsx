@@ -1,3 +1,4 @@
+import { flagIcon } from "./badges";
 import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -358,9 +359,7 @@ function App() {
       <div className="stats">
         <button onClick={() => show("language")} aria-label="EnaGo • ინგლისური">
           <span className="miniBrand">EnaGo</span>
-          <span className="flag">
-            <i />
-          </span>
+          <img className="flag" alt="" src={flagIcon} />
         </button>
         <button onClick={() => show("streak")}>
           <Art i={6} size={31} />
@@ -497,9 +496,7 @@ function App() {
       case "language":
         return (
           <>
-            <div className="flag large">
-              <i />
-            </div>
+            <img className="flag large" alt="" src={flagIcon} />
             <h2>ინგლისური</h2>
             <p>
               კურსი ქართულად · A1 – C1

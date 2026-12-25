@@ -1,3 +1,4 @@
+import { badges } from "./badges";
 import React, { useState, useMemo } from "react";
 import {
   Sun,
@@ -5,13 +6,10 @@ import {
   ChevronRight,
   ChevronDown,
   Check,
-  BookOpen,
   Headphones,
   Bookmark,
   Play,
-  Star,
   Search,
-  LockKeyhole,
   PenLine,
   Flag,
   Layers,
@@ -280,13 +278,13 @@ export function Atlas({ u, unit, selectUnit, show, update }) {
           const n = unit * 5 + i,
             done = u.completed.includes(n),
             active = i === progress;
-          const Icon = done
-            ? Check
+          const badge = done
+            ? "done"
             : active
-              ? Star
+              ? "star"
               : i === 2
-                ? BookOpen
-                : LockKeyhole;
+                ? "book"
+                : "lock";
           return (
             <button
               key={i}
@@ -300,15 +298,13 @@ export function Atlas({ u, unit, selectUnit, show, update }) {
               onClick={() => show({ l: i })}
             >
               <span className="marker">
-                {i === 2 && !done && !active ? (
-                  <Art i={11} size="65%" />
-                ) : (
-                  <Icon
-                    size={active ? 25 : 21}
-                    fill={active ? "currentColor" : "none"}
-                    strokeWidth={2.5}
-                  />
-                )}
+                <img
+                  className="medal"
+                  alt=""
+                  src={badges[badge]}
+                  draggable={false}
+                />
+                {badge === "book" && <Art i={11} size="60%" />}
               </span>
               <span className="tag">
                 {active
