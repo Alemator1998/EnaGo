@@ -19,7 +19,7 @@ import {
   ArrowRight,
   BookText,
 } from "lucide-react";
-import { asset, Fox, Speaker, Art, Bar, quiet } from "./common";
+import { Modal, asset, Fox, Speaker, Art, Bar, quiet } from "./common";
 import {
   english,
   ka,
@@ -68,7 +68,70 @@ export function Words({ ids, u, update }) {
     </div>
   );
 }
+function Flashcards({ ids, start, close }) {
+  const [position, setPosition] = useState(start);
+  const [revealed, reveal] = useState(false);
+  const id = ids[position];
+  function move(delta) {
+    quiet();
+    reveal(false);
+    setPosition(position + delta);
+  }
+  function finish() {
+    quiet();
+    close();
+  }
+  return (
+    <Modal close={finish}>
+      <div className="cardsTitle">
+        ბარათები · {position + 1} / {ids.length}
+      </div>
+      <div className="studyCard" key={id}>
+        <Speaker i={id} />
+        <strong lang="en">{english[id]}</strong>
+        <small>{ipa[id]}</small>
+        <button
+          className="translation"
+          aria-expanded={revealed}
+          onClick={() => reveal(!revealed)}
+        >
+          {revealed ? (
+            <>
+              <WordIcon word={english[id]} />
+              <b>{ka[id]}</b>
+            </>
+          ) : (
+            <>
+              <Layers />
+              თარგმანის ნახვა
+            </>
+          )}
+        </button>
+      </div>
+      <div className="cardNav">
+        <button
+          disabled={!position}
+          onClick={() => move(-1)}
+          aria-label="წინა სიტყვა"
+        >
+          <ArrowLeft />
+        </button>
+        {position + 1 < ids.length ? (
+          <button className="primary" onClick={() => move(1)}>
+            შემდეგი <ArrowRight size={20} />
+          </button>
+        ) : (
+          <button className="primary" onClick={finish}>
+            დასრულება <Check size={20} />
+          </button>
+        )}
+      </div>
+    </Modal>
+  );
+}
+
 export function Dictionary({ u, update, review }) {
+  const [cards, showCards] = useState(false);
   const [query, search] = useState(""),
     [filter, choose] = useState(""),
     [page, set] = useState(0),
@@ -87,6 +150,13 @@ export function Dictionary({ u, update, review }) {
   const index = Math.min(page, Math.max(0, Math.ceil(ids.length / 30) - 1));
   return (
     <div className="lex">
+      {cards && ids.length > 0 && (
+        <Flashcards
+          ids={ids}
+          start={index * 30}
+          close={() => showCards(false)}
+        />
+      )}
       <div className="search">
         <Search />
         <input
@@ -125,6 +195,12 @@ export function Dictionary({ u, update, review }) {
       </div>
       <div className="pager">
         <strong>{ids.length} სიტყვა</strong>
+        {ids.length > 0 && (
+          <button className="link openCards" onClick={() => showCards(true)}>
+            <Layers size={16} />
+            ბარათები
+          </button>
+        )}
         {ids.length > 0 && (
           <button className="link" onClick={() => review(ids)}>
             ვარჯიში <Play size={14} />

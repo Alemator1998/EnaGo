@@ -185,7 +185,11 @@ body
   background: #882135;
   color: #fff5c8;
 }
-:root body .lesson.questLesson article button.option:is(.rightAnswer, .matched) {
+:root
+  body
+  .lesson.questLesson
+  article
+  button.option:is(.rightAnswer, .matched) {
   background: linear-gradient(120deg, #e89b29, #ffe18c, #f8b947);
   color: #491b07;
   border-color: #fff1a7;
@@ -270,5 +274,123 @@ body .shell nav {
     width: 70%;
   }
 }
-body .summary :is(p,h1,.totals div){color:#ffe8b5}
-:root body .lesson.questLesson article .option:not(.chosen,.matched,.incorrect,.rightAnswer):hover{background:var(--ivory);box-shadow:inset 0 0 0 2px #bd7530}
+body .summary :is(p, h1, .totals div) {
+  color: #ffe8b5;
+}
+:root
+  body
+  .lesson.questLesson
+  article
+  .option:not(.chosen, .matched, .incorrect, .rightAnswer):hover {
+  background: var(--ivory);
+  box-shadow: inset 0 0 0 2px #bd7530;
+}
+
+.lex .pager:has(.openCards) {
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 14px;
+}
+.lex .pager .link {
+  font-size: 14px;
+  padding: 8px 2px;
+}
+.cardsTitle {
+  text-align: center;
+  font-weight: 800;
+  padding: 4px 32px 16px;
+  color: var(--blue);
+}
+.studyCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: #480615 var(--velvet) center/100% 100%;
+  border-radius: 9px;
+  padding: 32px 8%;
+  color: #fff1c5;
+  text-align: center;
+}
+.studyCard strong {
+  font:
+    bold clamp(25px, 7vw, 38px) Georgia,
+    serif;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+:root body dialog .studyCard button.speaker {
+  color: #64121b;
+  background: var(--ivory);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  justify-content: center;
+}
+.studyCard small {
+  color: #ffdf9c;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  font-size: 17px;
+}
+.studyCard .translation {
+  --mini: 84px;
+  background: var(--ivory);
+  border: 3px double #bb873c;
+  border-radius: 14px;
+  color: #601621;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  min-height: 155px;
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  font-size: 17px;
+}
+.translation b {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  font-size: 21px;
+}
+.studyCard .wordSeal svg {
+  width: 58%;
+  height: 58%;
+}
+.studyCard .wordSeal[data-numeral]:before {
+  font-size: 24px;
+}
+.cardNav {
+  display: flex;
+  gap: 14px;
+  margin-top: 18px;
+}
+.cardNav button:first-child {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  color: var(--blue);
+}
+.cardNav button:disabled {
+  opacity: 0.4;
+}
+.cardNav .primary {
+  margin: 0;
+  flex: 1;
+  gap: 10px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studyCard {
+    animation: cardIn 0.25s ease-out;
+  }
+  .translation[aria-expanded="true"] > * {
+    animation: stamp 0.35s ease-out;
+  }
+}
+.foodIcon {
+  clip-path: inset(3% round 14%);
+}
+:root body dialog:has(.studyCard) {
+  background: var(--surface);
+}

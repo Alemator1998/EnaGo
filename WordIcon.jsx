@@ -211,6 +211,10 @@ const paintings =
   "hello name friend morning evening night welcome goodbye thanks please water bread apple house tree book".split(
     " ",
   );
+const food =
+  "soup tomato chicken potato salad dish cheese butter bean juice sugar milk cream fruit chocolate coffee tea egg biscuit candy banana cake rice meat fish".split(
+    " ",
+  );
 const symbols = new Map(
   groups.flatMap(([icon, words]) => words.split(" ").map((w) => [w, icon])),
 );
@@ -223,18 +227,22 @@ const numbers = new Map(
 );
 export function WordIcon({ word }) {
   const w = word.toLowerCase(),
-    index = paintings.indexOf(w),
+    foodIndex = food.indexOf(w),
+    index = foodIndex >= 0 ? foodIndex : paintings.indexOf(w),
+    columns = foodIndex >= 0 ? 5 : 4,
     Symbol = symbols.get(w);
   if (index >= 0)
     return (
-      <em aria-hidden="true" className="miniature">
+      <em aria-hidden="true" className={foodIndex >= 0 ? "miniature foodIcon" : "miniature"}>
         <img
           alt=""
           draggable={false}
-          src={asset("/miniatures.webp")}
+          src={asset(foodIndex >= 0 ? "/food.webp" : "/miniatures.webp")}
           style={{
-            left: -(index % 4) * 100 + "%",
-            top: -Math.floor(index / 4) * 100 + "%",
+            width: columns * 100 + "%",
+            height: columns * 100 + "%",
+            left: -(index % columns) * 100 + "%",
+            top: -Math.floor(index / columns) * 100 + "%",
           }}
         />
       </em>
