@@ -44,7 +44,7 @@ import {
   Confetti,
 } from "./common";
 import { embassy } from "./quests";
-import { Panorama, adventures } from "./Adventure";
+import { Panorama, adventures, Stars, Treasure, emblems } from "./Adventure";
 import Lesson from "./Lesson";
 import "@fontsource-variable/nunito";
 import "@fontsource-variable/noto-sans-georgian";
@@ -191,14 +191,14 @@ function App() {
     update({ unit: i });
     go(0);
   }
-  function begin(index, questions, title) {
+  function begin(index, questions, title, mode) {
     if (index >= 0 && !u.hp) {
       show("hearts");
       return;
     }
     close();
     window.scrollTo(0, 0);
-    play({ index, questions, title });
+    play({ index, questions, title, mode });
   }
   function start(l) {
     const n = offset + l;
@@ -226,7 +226,7 @@ function App() {
       (pool.length ? pool : [offset]).flatMap((n) => seq(10, n * 10)),
     ).slice(0, 10);
     if (mode === "dialogue")
-      return begin(-1, embassy(level), adventures.dialogue);
+      return begin(-1, embassy(level), adventures.dialogue, mode);
     if (adventures[mode]) {
       const candidates =
         mode === "forge" ? ids.filter((id) => english[id].length >= 3) : ids;
@@ -239,6 +239,7 @@ function App() {
         -1,
         rounds.map((id) => question(mode, id)),
         adventures[mode],
+        mode,
       );
     }
     if (!mode) return review(u.errors);
@@ -253,7 +254,17 @@ function App() {
       mode === 2 ? "წყვილები" : "მოსმენა",
     );
   }
-  function finish({ right, xp, errors }) {
+  function finish({ right, xp, errors, stars }) {
+    const best = u.gameStars?.[level] || {};
+    const gameStars = game.mode
+      ? {
+          ...u.gameStars,
+          [level]: {
+            ...best,
+            [game.mode]: Math.max(stars, best[game.mode] || 0),
+          },
+        }
+      : u.gameStars;
     const completed =
       game.index >= 0
         ? [...new Set([...u.completed, game.index])]
@@ -264,6 +275,7 @@ function App() {
       completed.length > u.completed.length && game.index % 5 === 4 ? 25 : 0;
     update({
       days: [...new Set([...u.days, date])],
+      gameStars,
       xp: u.xp + xp,
       errors,
       completed,
@@ -624,21 +636,41 @@ function App() {
           სწავლა
         </button>
         <h1>{menu[page]}</h1>
-        <div className="hall" key={page}>
-          <img
-            alt=""
-            src={asset("/halls.webp")}
-            style={{ top: -100 * [0, 1, 3, 2, 4, 5, 0][page] + "%" }}
-          />
-        </div>
+        {page !== 1 && (
+          <div className="hall" key={page}>
+            <img
+              alt=""
+              src={asset("/halls.webp")}
+              style={{ top: -100 * [0, 1, 3, 2, 4, 5, 0][page] + "%" }}
+            />
+          </div>
+        )}
         {page === 6 && <Dictionary {...{ u, update, review }} />}
         {page === 1 && (
           <>
+            <div className="arcadeTop">
+              <span>{levels[level]} · თამაშები</span>
+              <span>
+                <Star fill="currentColor" size={16} />
+                {Object.values(u.gameStars?.[level] || {}).reduce(
+                  (sum, n) => sum + n,
+                  0,
+                )}{" "}
+                / 12
+              </span>
+            </div>
             <div className="arcade">
               {Object.entries(adventures).map(([mode, label]) => (
                 <button key={mode} onClick={() => practice(mode)}>
                   <Panorama type={mode} />
-                  <b>{label}</b>
+                  <div className="menuPlate">
+                    <b>{label}</b>
+                    <Stars count={u.gameStars?.[level]?.[mode]} />
+                  </div>
+                  <Treasure index={emblems[mode]} />
+                  <span className="questLaunch">
+                    <ChevronRight size={17} />
+                  </span>
                 </button>
               ))}
             </div>

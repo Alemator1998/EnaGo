@@ -1,5 +1,5 @@
 import React from "react";
-import { KeyRound, Volume2, Undo2, Check, X } from "lucide-react";
+import { Star, Volume2, Undo2, Check, X } from "lucide-react";
 import { Art, asset, say, Speaker } from "./common";
 import { english, ka } from "./data";
 import "./adventure.css";
@@ -10,6 +10,53 @@ export const adventures = {
   trail: "ხიდის გადაკვეთა",
   dialogue: "მეფის მაცნე",
 };
+export const emblems = { forge: 3, echo: 4, trail: 7, dialogue: 6 };
+const coordinates = [
+  [0, 0, 33, 33],
+  [34, 0, 32, 33],
+  [66, 0, 34, 33],
+  [0, 34, 33, 30],
+  [34, 34, 32, 28],
+  [67, 33, 33, 31],
+  [0, 66, 33, 34],
+  [33, 63, 32, 36],
+  [66, 65, 34, 35],
+];
+export function Treasure({ index }) {
+  const [x, y, width, height] = coordinates[index];
+  return (
+    <span className="questRelic" aria-hidden="true">
+      <img
+        alt=""
+        draggable={false}
+        src={asset("/treasures.webp")}
+        style={{
+          width: 10000 / width + "%",
+          height: 10000 / height + "%",
+          left: (-100 * x) / width + "%",
+          top: (-100 * y) / height + "%",
+        }}
+      />
+    </span>
+  );
+}
+export function Stars({ count = 0 }) {
+  return (
+    <span
+      className="gameStars"
+      role="img"
+      aria-label={count + " / 3 ვარსკვლავი"}
+    >
+      {[0, 1, 2].map((i) => (
+        <Star
+          key={i}
+          className={i < count ? "earned" : ""}
+          fill="currentColor"
+        />
+      ))}
+    </span>
+  );
+}
 export function Panorama({ type }) {
   const row = Object.keys(adventures).indexOf(type);
   return (
@@ -41,9 +88,31 @@ export function Adventure({ q, tokens, pick, answer, setAnswer, outcome }) {
             <Art i={19} size={49} />
           </div>
         )}
-        {echo && (
-          <div className="secretKey">
-            {outcome === "good" ? <Check /> : <KeyRound />}
+        {echo && outcome === "good" && (
+          <div className="opened">
+            <Treasure index={5} />
+          </div>
+        )}
+        {echo && answer !== null && !outcome && (
+          <div className="chosenKey" key={answer}>
+            <Treasure index={options.indexOf(answer)} />
+          </div>
+        )}
+        {forge && tokens.length > 0 && (
+          <div className="strike" key={tokens.length}>
+            <Treasure index={3} />
+          </div>
+        )}
+        {route && (
+          <div className="waypoints" aria-hidden="true">
+            {[0, 1, 2, 3].map((n) => (
+              <i key={n} className={tokens.length >= n ? "passed" : ""} />
+            ))}
+          </div>
+        )}
+        {type === "dialogue" && (
+          <div className="letter">
+            <Treasure index={outcome === "good" ? 8 : 6} />
           </div>
         )}
         {forge && (
@@ -153,11 +222,17 @@ export function Adventure({ q, tokens, pick, answer, setAnswer, outcome }) {
                   >
                     {echo ? (
                       <>
-                        <Volume2 />
-                        {outcome ? english[value] : i + 1}
+                        <Treasure index={i} />
+                        <span className="keySound">
+                          {!outcome && <Volume2 size={18} />}
+                          {outcome ? english[value] : i + 1}
+                        </span>
                       </>
                     ) : (
-                      value
+                      <>
+                        <span className="replyMark" aria-hidden="true" data-letter={String.fromCharCode(65 + i)} />
+                        <span lang="en">{value}</span>
+                      </>
                     )}
                     {correct ? <Check /> : selected && outcome ? <X /> : null}
                   </button>

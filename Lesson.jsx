@@ -1,4 +1,4 @@
-import { Adventure, adventures } from "./Adventure";
+import { Adventure, adventures, Stars, Treasure } from "./Adventure";
 import { shuffle } from "./data";
 import { WordIcon } from "./WordIcon";
 import React, { useState, useEffect } from "react";
@@ -44,6 +44,7 @@ export default function Lesson({ game, u, update, finish, returnHome }) {
   const [correct, score] = useState(0),
     [miss, penalty] = useState(0);
   const practice = game.index < 0;
+  const stars = Math.max(1, 3 - miss);
   const [xp] = useState(practice || u.completed.includes(game.index) ? 5 : 10);
   const q = queue[0],
     { id, type, options } = q,
@@ -175,7 +176,7 @@ export default function Lesson({ game, u, update, finish, returnHome }) {
       quiet();
       effect("win");
       win(true);
-      finish({ xp, right: correct, errors: u.errors });
+      finish({ xp, right: correct, errors: u.errors, stars });
       return;
     }
     result(null);
@@ -196,11 +197,22 @@ export default function Lesson({ game, u, update, finish, returnHome }) {
       <div className="summary">
         <Confetti />
         <div>
-          <Art i={20} size={155} />
+          {game.mode ? (
+            <div className="honours">
+              <Treasure index={8} />
+              <Stars count={stars} />
+            </div>
+          ) : (
+            <Art i={20} size={155} />
+          )}
           <h1>
             {u.completed.length === 500 ? "თავგადასავალი დასრულდა!" : "ყოჩაღ!"}
           </h1>
-          <p>{end || "გაკვეთილი დასრულებულია!"}</p>
+          <p>
+            {game.mode
+              ? game.title + " · შეცდომები: " + miss
+              : end || "გაკვეთილი დასრულებულია!"}
+          </p>
           <div className="totals">
             <div>
               <Art i={9} />+{xp} XP

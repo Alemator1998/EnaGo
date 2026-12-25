@@ -14,39 +14,6 @@
   height: 400%;
   max-width: none;
 }
-.arcade {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 22px;
-}
-.arcade button {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  padding: 0;
-  gap: 0;
-  border-radius: 15px;
-  border: 1px solid #c89037;
-  background: linear-gradient(#801528, #480612);
-  color: #ffe7b3;
-  box-shadow: 0 3px #9b5b20;
-}
-.arcade b {
-  padding: 11px 3px;
-  font-size: clamp(13px, 3.5vw, 17px);
-}
-.arcade .panorama {
-  aspect-ratio: 2;
-  border-radius: 0;
-  border: 0;
-  border-bottom: 1px solid #daaa53;
-  box-shadow: none;
-}
-.arcade img {
-  width: 205%;
-  left: -52%;
-}
 .adventure {
   color: #fff1ca;
   text-align: center;
@@ -213,12 +180,6 @@
     font-size: 16px !important;
   }
 }
-.arcade button {
-  justify-content: flex-start;
-}
-.arcade b {
-  margin: auto;
-}
 .questView {
   position: relative;
   overflow: hidden;
@@ -230,26 +191,6 @@
   transform: translateX(-50%);
   transition: left 0.42s ease;
   filter: drop-shadow(0 4px 2px #14152cad);
-}
-.secretKey {
-  position: absolute;
-  left: 50%;
-  top: 56%;
-  translate: -50% -50%;
-  display: grid;
-  place-items: center;
-  background: #54111b;
-  color: #ffe39a;
-  border: 2px solid #ffc150;
-  border-radius: 50%;
-  height: 40px;
-  width: 40px;
-  box-shadow: 0 0 16px #ffbd4c;
-}
-.is-good .secretKey {
-  background: #ffc64d;
-  color: #520710;
-  box-shadow: 0 0 32px 15px #ffbc31cc;
 }
 .adventure .clue button.speaker {
   border-radius: 50%;
@@ -264,9 +205,6 @@
   background: #901129;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .is-good .secretKey {
-    animation: stamp 0.48s ease-out;
-  }
   .adventure .dialogueLine {
     animation: cardIn 0.35s ease-out;
   }
@@ -314,4 +252,343 @@ body .lesson.questLesson:is(.trail, .forge, .dialogue) footer:not(.good, .bad) {
   .trail .adventure .stones {
     margin-bottom: 0;
   }
+}
+.questRelic {
+  display: block;
+  position: relative;
+  width: var(--size, 64px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  filter: drop-shadow(0 3px 2px #15060099);
+  flex: none;
+}
+.questRelic img {
+  max-width: none;
+  position: absolute;
+  pointer-events: none;
+}
+.arcadeTop,
+.arcadeTop span,
+.gameStars,
+.keySound,
+.honours {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.arcadeTop {
+  justify-content: space-between;
+  margin: 14px 0 10px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--blue);
+}
+.arcadeTop span:last-child {
+  color: #ffe19b;
+  background: #5a101a;
+  border: 1px solid #c48c45;
+  border-radius: 30px;
+  padding: 4px 12px;
+}
+.arcade {
+  display: grid;
+  gap: 15px;
+  margin: 0 0 26px;
+}
+.arcade button {
+  isolation: isolate;
+  display: flex;
+  position: relative;
+  align-items: center;
+  min-height: clamp(98px, 14svh, 138px);
+  overflow: hidden;
+  padding: 10px 38% 10px 5%;
+  border-radius: 18px;
+  border: 2px solid #cb9043;
+  box-shadow:
+    0 3px #702e19,
+    0 6px 9px #23081038;
+  background: #40101b;
+  color: #fff2ce;
+  text-align: left;
+}
+.arcade button:after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid #ffdf9180;
+  border-radius: 13px;
+  pointer-events: none;
+}
+.arcade .panorama {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  height: 100%;
+  border: none;
+  z-index: -1;
+  border-radius: 0;
+  box-shadow: none;
+}
+.arcade .panorama img {
+  left: 12%;
+  width: 116%;
+}
+.arcade .panorama:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      #380610 0%,
+      #510717fa 24%,
+      #490c17df 39%,
+      transparent 70%
+    ),
+    linear-gradient(0deg, #150912ac, transparent 48%);
+}
+.arcade button:nth-child(even) .panorama:after {
+  background:
+    linear-gradient(
+      90deg,
+      #0c1028 0%,
+      #151736fc 20%,
+      #16142de0 38%,
+      transparent 72%
+    ),
+    linear-gradient(0deg, #0b071da8, transparent 50%);
+}
+.menuPlate {
+  display: grid;
+  gap: 10px;
+  text-shadow: 0 2px 4px #17030c;
+}
+.menuPlate b {
+  font-size: clamp(17px, 4.8vw, 24px);
+  line-height: 1.23;
+  text-wrap: balance;
+}
+.arcade .questRelic {
+  position: absolute;
+  right: 9%;
+  bottom: 7%;
+  --size: clamp(49px, 14vw, 78px);
+  rotate: 7deg;
+}
+.questLaunch {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffd478;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  background: #47050ee0;
+}
+.gameStars svg {
+  width: 20px;
+  height: 20px;
+  color: #321520;
+  stroke: #e6ae65;
+  filter: drop-shadow(0 2px 2px #291117);
+}
+.gameStars .earned {
+  color: #ffbb32;
+  stroke: #ffea93;
+}
+.honours {
+  flex-direction: column;
+  --size: 145px;
+  gap: 16px;
+}
+.honours .gameStars svg {
+  height: 34px;
+  width: 34px;
+}
+.questView .opened,
+.questView .chosenKey,
+.questView .strike,
+.questView .letter {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  bottom: 6%;
+  right: 4%;
+}
+.questView .opened {
+  inset: 0;
+  background: radial-gradient(circle, #ffe89d, #542a1b81 42%, #1e133457 68%);
+  --size: clamp(85px, 27vw, 158px);
+}
+.questView .chosenKey {
+  inset: 0;
+  filter: drop-shadow(0 1px 6px #ffdf96);
+}
+.questView .strike {
+  left: 4%;
+  right: auto;
+}
+.waypoints {
+  position: absolute;
+  bottom: 5%;
+  left: 9%;
+  width: 81%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.waypoints i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid #ffe492;
+  background: #460b1c;
+  box-shadow: 0 1px 4px #2005;
+}
+.waypoints:before {
+  content: "";
+  width: 100%;
+  border-bottom: 2px dashed #fff1bd;
+  position: absolute;
+  z-index: -1;
+}
+.waypoints {
+  isolation: isolate;
+}
+.waypoints i.passed {
+  background: #ffba32;
+  box-shadow: 0 0 9px gold;
+}
+.adventure fieldset .keys button:not(.speaker, .undoTurn) {
+  --size: clamp(49px, 16vw, 81px);
+  background: radial-gradient(ellipse at top, #324175, #101632 83%);
+  color: #ffebbe;
+  box-shadow:
+    inset 0 0 0 3px #091231,
+    inset 0 0 0 4px #cf975778,
+    0 4px #4b1a14;
+  border-radius: 50px 50px 16px 16px;
+  padding: 14px 3px 10px;
+}
+.adventure fieldset .keys button[aria-pressed="true"]:not(.speaker, .undoTurn) {
+  background: radial-gradient(ellipse at top, #bb5e25, #681329);
+  box-shadow: 0 0 16px #ffda5b99;
+}
+.adventure fieldset .keys button.won:not(.speaker, .undoTurn) {
+  background: linear-gradient(#fff1aa, #e39a49);
+  color: #390911;
+}
+.keySound {
+  max-width: 100%;
+  padding: 0 4px;
+}
+.adventure fieldset .runes button:not(.speaker, .undoTurn) {
+  background: linear-gradient(140deg, #585063, #211526 64%);
+  color: #ffe89f;
+  border-color: #dc9748;
+  box-shadow:
+    inset 0 0 0 3px #20101b,
+    0 4px #8b4b26;
+  text-shadow: 0 0 10px #ff6a19;
+}
+.adventure fieldset .replies button:not(.speaker, .undoTurn) {
+  justify-content: flex-start;
+  text-align: left;
+}
+.replyMark {
+  background: var(--ruby);
+  border: 2px solid #ebb24d;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: #ffefac;
+  font: bold 16px Georgia;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arcade button:hover .questRelic {
+    transform: translateY(-5px) rotate(-7deg);
+  }
+  .arcade button .questRelic {
+    transition: transform 0.25s;
+  }
+  .questView .strike {
+    animation: strike 0.4s ease-out;
+  }
+  .questView .chosenKey,
+  .questView .opened,
+  .honours .earned,
+  .questView .letter {
+    animation: stamp 0.48s ease-out;
+  }
+  .keys button[aria-pressed="true"] .questRelic {
+    animation: liftKey 1.6s ease-in-out infinite;
+  }
+  @keyframes strike {
+    from {
+      rotate: -25deg;
+      translate: 0 -20px;
+    }
+    50% {
+      rotate: 10deg;
+    }
+  }
+  @keyframes liftKey {
+    50% {
+      translate: 0 -4px;
+      rotate: 5deg;
+    }
+  }
+}
+.arcade button {
+  justify-content: flex-start;
+  padding-right: 40%;
+}
+.arcade .menuPlate {
+  min-width: 0;
+}
+.arcade b {
+  overflow-wrap: anywhere;
+}
+.arcade .questRelic {
+  right: 4%;
+  bottom: 5%;
+}
+.adventure .questView .letter {
+  --size: 48px;
+}
+.adventure .keys button {
+  position: relative;
+}
+.keys button > svg {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+}
+@media (min-height: 760px) and (max-width: 550px) {
+  .echo .questView .panorama {
+    aspect-ratio: 2.4;
+  }
+  .echo .questView .panorama img {
+    width: 168%;
+    left: -34%;
+  }
+  .echo .questView .opened {
+    --size: 34vw;
+  }
+}
+.questView:has(.opened) .panorama img {
+  filter: blur(5px) brightness(.6);
+}
+.replyMark:before {
+  content: attr(data-letter);
+}
+.keys button:disabled .keySound {
+  font-size: clamp(13px, 3.45vw, 17px);
+  padding: 0;
 }
