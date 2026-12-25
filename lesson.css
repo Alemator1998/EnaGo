@@ -1,0 +1,507 @@
+.questLesson {
+  --accent: #972737;
+  --edge: #dfc6a0;
+  --drop: #d6bd98;
+  --soft: #faefd7;
+  --card: #fffefa;
+  --frame: #9b6536;
+  --focus: #ffefca;
+  --line: #b87a24;
+  background:
+    radial-gradient(ellipse at top, #fff0cf, transparent 57%), #fffbf3;
+}
+[data-theme="dark"] .questLesson {
+  --accent: #ffda8b;
+  --edge: #434e69;
+  --drop: #080f20;
+  --soft: #323d57;
+  --card: #212b42;
+  --frame: #d8a958;
+  --focus: #413327;
+  --line: #e8b455;
+  background:
+    radial-gradient(ellipse at top, #252e49, transparent 60%), #101522;
+}
+.lesson.questLesson header,
+.lesson.questLesson footer > div {
+  width: min(92%, 680px);
+  gap: 12px;
+}
+.questLesson header {
+  padding: clamp(12px, 2.7vh, 26px) 0;
+}
+.questLesson header button {
+  min-width: 32px;
+  min-height: 36px;
+}
+.questLesson header button svg {
+  width: 24px;
+}
+.questLesson header .bar {
+  height: 12px;
+  border: 1px solid var(--edge);
+  background: var(--soft);
+}
+.lesson.questLesson header .bar i {
+  background: linear-gradient(#ffe494, #ef9a21);
+  box-shadow: inset 0 -2px #b57227;
+}
+.questLesson header .stepCount {
+  font-size: 14px;
+  color: var(--accent);
+  white-space: nowrap;
+  font-weight: 850;
+}
+.questLesson article {
+  width: min(92%, 580px);
+  margin: 0 auto auto;
+  padding: clamp(6px, 2.8vh, 34px) 0 15px;
+}
+.chapterLine {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+.chapterLine:before,
+.chapterLine:after {
+  content: "";
+  flex: 1;
+  max-width: 68px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--frame));
+}
+.chapterLine:after {
+  transform: rotate(180deg);
+}
+.questLesson article .chapterLine small {
+  margin: 0;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.questLesson article h1 {
+  text-align: center;
+  line-height: 1.3;
+  margin: 8px 0 18px;
+  font-size: clamp(21px, 5.75vw, 29px);
+  text-wrap: balance;
+}
+.scene {
+  position: relative;
+  isolation: isolate;
+  border: 2px solid var(--frame);
+  border-radius: 22px;
+  --scene-height: clamp(148px, 22svh, 210px);
+  min-height: var(--scene-height);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 16px 36% 16px 5%;
+  overflow: hidden;
+  box-shadow: 0 4px var(--drop);
+  margin-bottom: clamp(16px, 3svh, 27px);
+}
+.scene .mountains,
+.scene:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+.scene .mountains {
+  height: 118%;
+  object-fit: fill;
+  transform-origin: top;
+  transform: scaleY(3.1);
+}
+.scene:after {
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #18243b99, transparent 88%),
+    linear-gradient(0deg, #18243b69, transparent 45%);
+  box-shadow: inset 0 0 12px #2014155e;
+  pointer-events: none;
+}
+.mentor {
+  position: absolute;
+  right: -3%;
+  bottom: 2%;
+  width: 42%;
+  max-width: calc(var(--scene-height) - 10px);
+  display: flex;
+  filter: drop-shadow(0 5px 4px #24152882);
+  animation: mentorIn 0.42s ease-out;
+}
+.mentor .art {
+  animation: mentorIdle 4s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+.listen .mentor {
+  max-width: calc(var(--scene-height) * 0.82);
+  bottom: 10%;
+  right: 0;
+  width: 36%;
+}
+.questLesson article .scene .prompt,
+.pairCount {
+  width: 100%;
+  min-height: 98px;
+  margin: 0;
+  background: linear-gradient(145deg, #fffbed, #ffe8ba);
+  border: 2px solid #fbd690;
+  box-shadow:
+    inset 0 0 0 2px #fff6dd,
+    0 4px 0 #9e5728,
+    0 7px 14px #13132051;
+  border-radius: 17px;
+  padding: 12px 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.questLesson .scene .bubble {
+  gap: 8px;
+  font-size: clamp(18px, 5vw, 25px);
+  line-height: 1.25;
+  color: #43271c;
+  min-width: 0;
+}
+.questLesson .bubble div {
+  min-width: 0;
+}
+.questLesson .scene .bubble strong {
+  font-weight: 850;
+}
+.questLesson .bubble strong[lang="en"] {
+  font-size: 1.26em;
+}
+.questLesson .scene .bubble small {
+  color: #764322;
+  font-size: clamp(13px, 3.8vw, 17px);
+  margin: 4px 0 0;
+  letter-spacing: 0;
+}
+.questLesson .scene button {
+  border: 1px solid #8f2323;
+  border-radius: 50%;
+  background: linear-gradient(#db4740, #a6172d);
+  color: white;
+  box-shadow:
+    inset 0 2px #ff8d60,
+    0 3px #751928;
+  min-width: 42px;
+  height: 42px;
+  padding: 7px;
+  flex-shrink: 0;
+}
+.questLesson .scene button:active {
+  transform: translateY(2px);
+}
+.questLesson.listen .scene .prompt {
+  padding: 9px 6px;
+}
+.questLesson .scene .soundbuttons {
+  gap: 7px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.questLesson .scene .soundbuttons button {
+  border-radius: 12px;
+  width: auto;
+  padding: 6px 9px;
+  gap: 6px;
+  height: 48px;
+}
+.questLesson .scene .soundbuttons button + button {
+  background: #fff6df;
+  border-color: #c2853b;
+  color: #6e3617;
+  box-shadow: 0 3px #c2853b;
+  flex-direction: column;
+  gap: 0;
+  font-size: 12px;
+}
+.wave {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+.wave i {
+  border-radius: 6px;
+  width: 3px;
+  background: #fff3cd;
+}
+[data-speaking="true"] .wave i {
+  animation: voicePulse 0.4s infinite alternate;
+}
+[data-speaking="true"] .scene .speaker {
+  animation: voiceHalo 0.65s ease-out infinite;
+}
+.questLesson .storyScene {
+  padding-right: 29%;
+}
+.questLesson .storyScene .mentor {
+  width: 32%;
+  bottom: 5%;
+}
+.questLesson .storyScene .bubble strong {
+  font-size: clamp(15px, 3.9vw, 21px);
+}
+.questLesson article .option,
+.questLesson article .tile:not(.used),
+.questLesson article input {
+  background: var(--card);
+  border: 1.5px solid var(--edge);
+  box-shadow: 0 3px var(--drop);
+  color: var(--ink);
+  font-weight: 750;
+}
+.questLesson article .option {
+  margin-top: 0;
+  margin-bottom: 13px;
+  min-height: clamp(52px, 7svh, 66px);
+  font-size: 18px;
+  gap: 13px;
+  padding: 9px 14px;
+  justify-content: flex-start;
+  text-align: left;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.questLesson .option b {
+  overflow-wrap: anywhere;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.questLesson .option b[lang="en"] {
+  font-size: 1.1em;
+}
+.questLesson .option span {
+  position: static;
+  background: var(--soft);
+  color: var(--accent);
+  border: 1px solid var(--edge);
+  width: 30px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 7px 7px 14px 14px;
+  font-weight: 850;
+}
+.questLesson .option i {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  border: 2px solid var(--edge);
+  flex-shrink: 0;
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+}
+.questLesson article button.option.chosen {
+  background: var(--focus);
+  color: var(--accent);
+  border-color: var(--line);
+  box-shadow: 0 3px var(--frame);
+}
+.questLesson .option.chosen i {
+  border: 5px solid var(--line);
+}
+.questLesson article button.option.rightAnswer,
+.questLesson article button.option.matched {
+  background: #d6f8df;
+  color: #07593e;
+  border-color: #42bd87;
+  box-shadow: 0 3px #278962;
+}
+[data-theme="dark"]
+  .questLesson
+  article
+  button.option:is(.rightAnswer, .matched) {
+  background: #123f39;
+  color: #a6ffce;
+}
+.questLesson article button.option.incorrect {
+  background: #682838;
+  color: #fff1e8;
+  border-color: #ff817c;
+  box-shadow: 0 3px #ab3648;
+}
+.questLesson .option.rightAnswer i {
+  background: #087447;
+  border-color: #087447;
+  color: white;
+}
+.questLesson .option.incorrect i {
+  background: #c83242;
+  border-color: #c83242;
+  color: white;
+}
+.questLesson .hint {
+  margin: 17px auto 0;
+  padding: 7px 15px;
+  color: var(--accent);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.questLesson .pairs .scene {
+  min-height: clamp(98px, 15svh, 140px);
+  padding: 12px 42% 12px 7%;
+  margin-bottom: 18px;
+}
+.questLesson .pairs .mentor {
+  width: 32%;
+  right: 5%;
+  max-width: clamp(90px, 14svh, 130px);
+}
+.pairCount {
+  flex-direction: column;
+  min-height: 0;
+  gap: 5px;
+  padding: 6px;
+  color: #602616;
+  font-size: 21px;
+}
+.pairCount > div {
+  display: flex;
+  gap: 9px;
+  margin: 4px 0 6px;
+}
+.pairCount i {
+  height: 11px;
+  width: 11px;
+  transform: rotate(45deg);
+  border: 1px solid #97632a;
+  border-radius: 2px;
+  background: #d5b37b;
+}
+.pairCount .lit {
+  background: #09aa92;
+  border-color: #13756d;
+}
+.questLesson article .columns > div {
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  gap: 12px;
+  min-width: 0;
+}
+.questLesson article .columns .option {
+  font-size: clamp(14px, 4vw, 18px) !important;
+  justify-content: center;
+  text-align: center;
+  min-height: clamp(52px, 8svh, 74px);
+  margin: 0;
+  padding: 8px 4px;
+}
+.questLesson .columns button.option.matched:before {
+  content: "✓";
+  font-size: 13px;
+}
+.questLesson .columns button.option.matched {
+  gap: 5px;
+}
+.questLesson .bank {
+  min-height: 54px;
+}
+.questLesson .pool {
+  margin-top: 8px;
+}
+.questLesson .tile {
+  padding: 9px 13px;
+}
+.questLesson footer {
+  z-index: 3;
+  padding: 15px 0 calc(19px + env(safe-area-inset-bottom));
+}
+.questLesson footer .primary {
+  gap: 10px;
+}
+.questLesson footer .feedback b {
+  overflow-wrap: anywhere;
+}
+.questLesson footer .feedback span {
+  flex-shrink: 0;
+}
+@keyframes voicePulse {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1.12);
+  }
+}
+@keyframes voiceHalo {
+  to {
+    outline: 7px solid #b2352400;
+  }
+  from {
+    outline: 1px solid #b2352455;
+  }
+}
+@keyframes mentorIn {
+  from {
+    opacity: 0.3;
+    transform: translateX(14px);
+  }
+}
+@keyframes mentorIdle {
+  50% {
+    transform: translateY(-3px) rotate(2deg);
+  }
+}
+@media (max-height: 735px) {
+  .questLesson article {
+    padding: 3px 0 10px;
+  }
+  .questLesson header {
+    padding: 10px 0;
+  }
+  .questLesson article h1 {
+    margin: 4px 0 12px;
+    font-size: 21px;
+  }
+  .scene {
+    --scene-height: 135px;
+    margin-bottom: 15px;
+  }
+  .questLesson .hint {
+    margin-top: 8px;
+  }
+  .questLesson footer {
+    padding-top: 11px;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+  .questLesson article .option {
+    min-height: 49px;
+    margin-bottom: 11px;
+    padding-block: 7px;
+  }
+}
+@media (max-width: 370px) {
+  .questLesson .scene .bubble {
+    gap: 5px;
+    font-size: 16px;
+  }
+  .questLesson .scene .soundbuttons button {
+    padding: 6px;
+    gap: 3px;
+  }
+  .wave i {
+    width: 2px;
+  }
+  .questLesson article .option {
+    font-size: 16px;
+  }
+  .questLesson .scene .bubble .speaker {
+    min-width: 36px;
+    height: 36px;
+    padding: 5px;
+  }
+}

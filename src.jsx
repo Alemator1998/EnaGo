@@ -58,6 +58,7 @@ import {
 import "./adult.css";
 import "./kingdom.css";
 import "./theme.css";
+import "./lesson.css";
 const menu = [
   "სწავლა",
   "ვარჯიში",

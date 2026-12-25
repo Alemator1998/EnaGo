@@ -79,6 +79,7 @@ let speech,
 export function quiet() {
   requestId++;
   speech?.pause();
+  delete document.documentElement.dataset.speaking;
 }
 export async function say(id, speed = 1) {
   quiet();
@@ -89,6 +90,12 @@ export async function say(id, speed = 1) {
     if (key !== requestId) return;
     speech = new Audio(url);
     speech.playbackRate = speed;
+    speech.onplaying = () => {
+      if (key === requestId) document.documentElement.dataset.speaking = "true";
+    };
+    speech.onended = speech.onerror = () => {
+      if (key === requestId) delete document.documentElement.dataset.speaking;
+    };
     await speech.play();
   } catch (e) {
     if (e.name !== "AbortError" && key === requestId)

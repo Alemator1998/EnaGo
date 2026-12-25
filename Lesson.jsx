@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
-import { Volume2, X, Check, Lightbulb } from "lucide-react";
+import { Volume2, X, Check, Lightbulb, ArrowRight, Turtle } from "lucide-react";
 import {
   Art,
+  asset,
   Speaker,
   Modal,
   Bar,
@@ -10,7 +11,7 @@ import {
   effect,
   Confetti,
 } from "./common";
-import { english, ka, clean, ipa, question } from "./data";
+import { english, ka, clean, ipa, question, levels, unitLevel } from "./data";
 
 function matchesTranslation(id, text) {
   return (
@@ -190,6 +191,11 @@ export default function Lesson({ game, u, update, finish, returnHome }) {
         </div>
       </div>
     );
+  const level = levels[unitLevel(u.unit)];
+  const step = Math.min(
+    correct + (outcome === "good" ? 0 : 1),
+    game.questions.length,
+  );
   const solution = read ? ka[id] : english[id];
   const title = exhausted
     ? "სიცოცხლე ამოიწურა"
@@ -197,24 +203,97 @@ export default function Lesson({ game, u, update, finish, returnHome }) {
       ? "ყოჩაღ! სწორია!"
       : "სწორი პასუხი";
   return (
-    <div className="lesson">
+    <div
+      className={
+        "lesson questLesson " + type + " " + (outcome ? "is-" + outcome : "")
+      }
+    >
       <header>
         <button aria-label="გასვლა" onClick={() => stop(true)}>
           <X size={30} strokeWidth={3} />
         </button>
-        <Bar
-          value={game.questions.length - queue.length + (outcome ? 1 : 0)}
-          max={game.questions.length}
-        />
+        <Bar value={correct} max={game.questions.length} />
+        <b className="stepCount">
+          {step} / {game.questions.length}
+        </b>
         <span>
           <Art i={8} size={30} />
           {practice ? "∞" : u.hp}
         </span>
       </header>
       <article key={queue.length + "-" + id} className={pair ? "pairs" : ""}>
-        <small>{q.retry ? "კიდევ სცადე" : game.title}</small>
+        <div className="chapterLine">
+          <Art i={14} size={25} />
+          <small>
+            {level} · {q.retry ? "კიდევ სცადე" : game.title}
+          </small>
+        </div>
         <h1>{titles[type]}</h1>
         <div style={{ pointerEvents: outcome ? "none" : "auto" }}>
+          <div className={"scene " + (id >= 5000 ? "storyScene" : "")}>
+            <img className="mountains" alt="" src={asset("/kingdom.png")} />
+            <div className="mentor">
+              <Art
+                i={outcome === "good" ? 20 : listen ? 19 : pair ? 21 : 18}
+                size="100%"
+              />
+            </div>
+            {pair ? (
+              <div className="pairCount">
+                <strong>{matches.length} / 4</strong>
+                <div>
+                  {[0, 1, 2, 3].map((n) => (
+                    <i key={n} className={matches.length > n ? "lit" : ""} />
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="prompt">
+                {listen ? (
+                  <div className="soundbuttons">
+                    <button aria-label="მოსმენა" onClick={() => say(id)}>
+                      <Volume2 size={26} />
+                      <span className="wave" aria-hidden>
+                        {[7, 15, 24, 16, 10, 22, 30, 14, 20, 10, 6].map(
+                          (h, j) => (
+                            <i
+                              key={j}
+                              style={{
+                                height: h,
+                                animationDelay: j * 45 + "ms",
+                              }}
+                            />
+                          ),
+                        )}
+                      </span>
+                    </button>
+                    <button aria-label="ნელა" onClick={() => say(id, 0.75)}>
+                      <Turtle size={22} />
+                      0.75×
+                    </button>
+                  </div>
+                ) : (
+                  <div className="bubble">
+                    {(input || read) && id < 5000 && <Speaker i={id} />}
+                    <div>
+                      <strong lang={read ? "en" : "ka"}>
+                        {read ? english[id] : ka[id]}
+                      </strong>
+                      {input && (
+                        <small>
+                          {english[id].length > 2
+                            ? english[id][0] +
+                              " ·".repeat(english[id].length - 1)
+                            : "· ".repeat(english[id].length)}
+                        </small>
+                      )}
+                      {read && id < 5000 && <small>{ipa[id]}</small>}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
           {pair ? (
             <div className="columns">
               {[q.left, q.right].map((column, col) => (
@@ -249,34 +328,6 @@ export default function Lesson({ game, u, update, finish, returnHome }) {
             </div>
           ) : (
             <>
-              <div className={"prompt " + (outcome || "")}>
-                {listen ? (
-                  <div className="soundbuttons">
-                    <button aria-label="მოსმენა" onClick={() => say(id)}>
-                      <Volume2 size={38} />
-                    </button>
-                    <button aria-label="ნელა" onClick={() => say(id, 0.75)}>
-                      0.75×
-                    </button>
-                  </div>
-                ) : (
-                  <div className="bubble">
-                    {(input || read) && id < 5000 && <Speaker i={id} />}
-                    <div>
-                      {read ? english[id] : ka[id]}
-                      {input && (
-                        <small>
-                          {english[id].length > 2
-                            ? english[id][0] +
-                              " ·".repeat(english[id].length - 1)
-                            : "· ".repeat(english[id].length)}
-                        </small>
-                      )}
-                      {read && id < 5000 && <small>{ipa[id]}</small>}
-                    </div>
-                  </div>
-                )}
-              </div>
               {input ? (
                 <input
                   autoFocus
@@ -318,7 +369,17 @@ export default function Lesson({ game, u, update, finish, returnHome }) {
               ) : (
                 options.map((n, i) => (
                   <button
-                    className={"option " + (answer === n ? "chosen" : "")}
+                    aria-pressed={answer === n}
+                    className={
+                      "option " +
+                      (outcome && n === id
+                        ? "rightAnswer"
+                        : outcome && answer === n
+                          ? "incorrect"
+                          : answer === n
+                            ? "chosen"
+                            : "")
+                    }
                     key={n}
                     disabled={!!outcome}
                     onClick={() => {
@@ -327,7 +388,14 @@ export default function Lesson({ game, u, update, finish, returnHome }) {
                     }}
                   >
                     <span>{i + 1}</span>
-                    {read ? ka[n] : english[n]}
+                    <b lang={read ? "ka" : "en"}>{read ? ka[n] : english[n]}</b>
+                    <i aria-hidden="true">
+                      {outcome && n === id ? (
+                        <Check size={16} />
+                      ) : outcome && answer === n ? (
+                        <X size={16} />
+                      ) : null}
+                    </i>
                   </button>
                 ))
               )}
@@ -364,6 +432,7 @@ export default function Lesson({ game, u, update, finish, returnHome }) {
             onClick={next}
           >
             {exhausted ? "დაბრუნება" : outcome ? "გაგრძელება" : "შემოწმება"}
+            {outcome ? <ArrowRight size={21} /> : <Check size={21} />}
           </button>
         </div>
       </footer>
