@@ -47,6 +47,14 @@ test("500 lessons, 10 new words each, solvable questions, distinct choices", () 
         assert.equal(new Set(q.left).size, 4);
         assert.deepEqual(new Set(q.left), new Set(q.right));
         assert.ok(q.left.every((id) => batch.includes(id)));
+      } else if (q.type === "forge") {
+        assert.deepEqual(q.letters.slice().sort(), [...english[q.id]].sort());
+        assert.notEqual(q.letters.join(""), english[q.id]);
+      } else if (q.type === "trail") {
+        assert.equal(new Set(q.route).size, 3);
+        assert.ok(q.route.includes(q.id));
+        assert.ok(q.route.every((id) => q.options.includes(id)));
+        assert.equal(new Set(q.options.map((id) => ka[id])).size, 4);
       } else {
         assert.ok(q.options.includes(q.id));
         assert.equal(new Set(q.options.map((j) => ka[j])).size, 3);

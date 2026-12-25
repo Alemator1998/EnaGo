@@ -248,6 +248,18 @@ export function group(id) {
 }
 export function question(type, id) {
   const deck = group(id);
+  if (type === "forge") {
+    const letters = shuffle(english[id]);
+    if (letters.join("") === english[id]) letters.push(letters.shift());
+    return { id, type, letters };
+  }
+  if (type === "trail") {
+    const route = shuffle([
+      id,
+      ...shuffle(deck.filter((i) => i !== id)).slice(0, 2),
+    ]);
+    return { id, type, route, options: shuffle(deck) };
+  }
   if (type === "pair")
     return { id, type, left: shuffle(deck), right: shuffle(deck) };
   if (type === "build") {
@@ -298,8 +310,17 @@ export function plan(n) {
       id,
     ),
   );
+  const forgeAt = [3, 6, 7, 4, 1, 9].filter(
+    (k) => english[start + k].length >= 3,
+  );
+  if (forgeAt.length) {
+    const slot = forgeAt[n % forgeAt.length];
+    tasks[slot] = question("forge", start + slot);
+  }
+  const echoAt = [2, 5, 8][n % 3];
+  tasks[echoAt] = question("echo", start + echoAt);
   tasks.splice(4, 0, question("pair", start));
-  tasks.push(question("pair", start + 8), question("type", start + 4));
+  tasks.push(question("trail", start + 8), question("type", start + 4));
   if (n > starts[level] * 5)
     tasks.push(question("listen", start - 10 + (n % 10)));
   return tasks;

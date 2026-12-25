@@ -1,0 +1,317 @@
+.panorama {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 3.1;
+  border: 2px solid #e6b658;
+  border-radius: 18px;
+  box-shadow: 0 4px #34050e;
+}
+.panorama img {
+  position: absolute;
+  left: -16%;
+  width: 132%;
+  height: 400%;
+  max-width: none;
+}
+.arcade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.arcade button {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  gap: 0;
+  border-radius: 15px;
+  border: 1px solid #c89037;
+  background: linear-gradient(#801528, #480612);
+  color: #ffe7b3;
+  box-shadow: 0 3px #9b5b20;
+}
+.arcade b {
+  padding: 11px 3px;
+  font-size: clamp(13px, 3.5vw, 17px);
+}
+.arcade .panorama {
+  aspect-ratio: 2;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid #daaa53;
+  box-shadow: none;
+}
+.arcade img {
+  width: 205%;
+  left: -52%;
+}
+.adventure {
+  color: #fff1ca;
+  text-align: center;
+}
+.adventure fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.adventure p {
+  color: #ffe4af;
+  font-weight: 700;
+  margin: 14px auto;
+  font-size: 15px;
+}
+.adventure .clue,
+.adventure fieldset button:not(.speaker, .undoTurn) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  background: var(--ivory);
+  color: #51180f;
+  border: 2px solid #e2ac53;
+  box-shadow:
+    inset 0 0 0 1px #aa632a,
+    0 3px #390613;
+  border-radius: 13px;
+  padding: 10px;
+  min-height: 46px;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+  font-size: 18px;
+  font-weight: 800;
+}
+.adventure .clue {
+  margin: 16px 0;
+  font-size: 21px;
+  padding: 14px;
+}
+.adventure .clue .speaker {
+  background: #87152a;
+  color: #ffedb0;
+  min-width: 40px;
+  height: 40px;
+  justify-content: center;
+}
+.adventure :is(.anvil, .runes) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+.adventure .anvil {
+  background: #29091388;
+  border-block: 1px solid #b77537;
+  padding: 12px 0;
+}
+.adventure fieldset .anvil button:not(.speaker, .undoTurn) {
+  background: #440b17;
+  color: #ffeeab;
+  border: 1px dashed #e2b974;
+  min-width: 28px;
+  min-height: 38px;
+  padding: 3px;
+}
+.adventure .runes,
+.stones,
+.keys,
+.replies {
+  margin: 18px 0 10px;
+}
+.adventure fieldset .runes button:not(.speaker, .undoTurn) {
+  min-width: 42px;
+  font: bold 24px Georgia;
+}
+.adventure fieldset :is(.runes, .stones) button:disabled {
+  opacity: 0.37;
+}
+.adventure .undoTurn {
+  margin: 8px auto 0;
+  color: #ffdfa1;
+  gap: 6px;
+  padding: 8px;
+}
+.adventure .undoTurn:disabled {
+  opacity: 0.6;
+}
+.crossing,
+.keys,
+.stones,
+.replies {
+  display: grid;
+  gap: 9px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.stones {
+  grid-template-columns: 1fr 1fr;
+}
+.replies {
+  grid-template-columns: 1fr;
+  text-align: left;
+}
+.adventure fieldset .crossing button:not(.speaker, .undoTurn) {
+  flex-direction: column;
+  font-size: 14px;
+  background: #390d19;
+  color: #ffe5af;
+  padding: 9px 4px;
+}
+.crossing b {
+  font-size: 16px;
+  color: white;
+}
+.adventure fieldset .keys button:not(.speaker, .undoTurn) {
+  min-height: 97px;
+  flex-direction: column;
+  font-size: 16px;
+}
+.adventure fieldset button[aria-pressed="true"]:not(.speaker, .undoTurn) {
+  background: var(--ruby);
+  color: #fff9df;
+  outline: 2px solid #ffdf86;
+}
+.adventure fieldset button.won:not(.speaker, .undoTurn) {
+  background: linear-gradient(#ffe899, #f5b742);
+  color: #3b170b;
+}
+.adventure fieldset button.lost:not(.speaker, .undoTurn) {
+  color: #fff;
+  background: #8f1130;
+}
+.adventure fieldset button svg {
+  flex: none;
+}
+.adventure fieldset:disabled button {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .adventure .panorama img {
+    animation: revealLand 1s ease-out;
+  }
+  .adventure :is(.anvil, .crossing) button:enabled,
+  .adventure button.won {
+    animation: stamp 0.35s ease-out;
+  }
+  @keyframes revealLand {
+    from {
+      filter: brightness(0.6);
+      scale: 1.03;
+    }
+  }
+}
+@media (max-height: 730px) {
+  .adventure .panorama {
+    aspect-ratio: 4;
+  }
+  .adventure .clue {
+    margin: 10px auto;
+    font-size: 17px;
+  }
+  .adventure .replies button {
+    font-size: 16px !important;
+  }
+}
+.arcade button {
+  justify-content: flex-start;
+}
+.arcade b {
+  margin: auto;
+}
+.questView {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+}
+.traveller {
+  position: absolute;
+  bottom: 16%;
+  transform: translateX(-50%);
+  transition: left 0.42s ease;
+  filter: drop-shadow(0 4px 2px #14152cad);
+}
+.secretKey {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  background: #54111b;
+  color: #ffe39a;
+  border: 2px solid #ffc150;
+  border-radius: 50%;
+  height: 40px;
+  width: 40px;
+  box-shadow: 0 0 16px #ffbd4c;
+}
+.is-good .secretKey {
+  background: #ffc64d;
+  color: #520710;
+  box-shadow: 0 0 32px 15px #ffbc31cc;
+}
+.adventure .clue button.speaker {
+  border-radius: 50%;
+  border: 1px solid #ca8327;
+}
+.adventure fieldset .crossing button.won:not(.speaker, .undoTurn) {
+  border-color: #ffcd52;
+  background: #764017;
+}
+.adventure fieldset .crossing button.lost:not(.speaker, .undoTurn) {
+  border-color: #ff776b;
+  background: #901129;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-good .secretKey {
+    animation: stamp 0.48s ease-out;
+  }
+  .adventure .dialogueLine {
+    animation: cardIn 0.35s ease-out;
+  }
+}
+@media (max-width: 480px) {
+  .adventure .crossing {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .adventure fieldset .crossing button:not(.speaker, .undoTurn) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 40px;
+    padding-block: 6px;
+  }
+  .adventure .anvil {
+    gap: 3px;
+  }
+  .adventure fieldset .anvil button:not(.speaker, .undoTurn) {
+    min-width: 23px;
+  }
+  .adventure .runes {
+    gap: 4px;
+  }
+  .adventure .undoTurn {
+    margin-top: 0;
+  }
+  .adventure .stones {
+    margin-top: 12px;
+  }
+}
+body .lesson.questLesson:is(.trail, .forge, .dialogue) footer:not(.good, .bad) {
+  position: sticky;
+  background: linear-gradient(transparent, #420511 29%);
+  padding-bottom: calc(14px + env(safe-area-inset-bottom));
+}
+@media (max-width: 480px) {
+  .trail .adventure .panorama {
+    aspect-ratio: 4;
+  }
+  .trail .adventure p {
+    margin: 8px 0;
+    line-height: 1.3;
+  }
+  .trail .adventure .stones {
+    margin-bottom: 0;
+  }
+}

@@ -43,6 +43,8 @@ import {
   effect,
   Confetti,
 } from "./common";
+import { embassy } from "./quests";
+import { Panorama, adventures } from "./Adventure";
 import Lesson from "./Lesson";
 import "@fontsource-variable/nunito";
 import "@fontsource-variable/noto-sans-georgian";
@@ -223,6 +225,22 @@ function App() {
     const ids = shuffle(
       (pool.length ? pool : [offset]).flatMap((n) => seq(10, n * 10)),
     ).slice(0, 10);
+    if (mode === "dialogue")
+      return begin(-1, embassy(level), adventures.dialogue);
+    if (adventures[mode]) {
+      const candidates =
+        mode === "forge" ? ids.filter((id) => english[id].length >= 3) : ids;
+      const rounds = (
+        candidates.length
+          ? candidates
+          : seq(10, offset * 10).filter((id) => english[id].length >= 3)
+      ).slice(0, 5);
+      return begin(
+        -1,
+        rounds.map((id) => question(mode, id)),
+        adventures[mode],
+      );
+    }
     if (!mode) return review(u.errors);
     if (mode === 3) return review(ids);
     begin(
@@ -616,6 +634,14 @@ function App() {
         {page === 6 && <Dictionary {...{ u, update, review }} />}
         {page === 1 && (
           <>
+            <div className="arcade">
+              {Object.entries(adventures).map(([mode, label]) => (
+                <button key={mode} onClick={() => practice(mode)}>
+                  <Panorama type={mode} />
+                  <b>{label}</b>
+                </button>
+              ))}
+            </div>
             <button className="row" onClick={() => show("story")}>
               <Art i={3} size={32} />
               <b>
