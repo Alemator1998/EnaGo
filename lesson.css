@@ -316,17 +316,17 @@
 }
 .questLesson article button.option.rightAnswer,
 .questLesson article button.option.matched {
-  background: #d6f8df;
-  color: #07593e;
-  border-color: #42bd87;
-  box-shadow: 0 3px #278962;
+  background: #ffe4a1;
+  color: #562b10;
+  border-color: #c28327;
+  box-shadow: 0 3px #966022;
 }
 [data-theme="dark"]
   .questLesson
   article
   button.option:is(.rightAnswer, .matched) {
-  background: #123f39;
-  color: #a6ffce;
+  background: #58361f;
+  color: #ffe7a8;
 }
 .questLesson article button.option.incorrect {
   background: #682838;
@@ -335,9 +335,12 @@
   box-shadow: 0 3px #ab3648;
 }
 .questLesson .option.rightAnswer i {
-  background: #087447;
-  border-color: #087447;
-  color: white;
+  background: linear-gradient(#ffe898, #f6ae32);
+  border-color: #ad671c;
+  color: #482105;
+}
+.questLesson .option.rightAnswer i svg {
+  stroke-width: 3;
 }
 .questLesson .option.incorrect i {
   background: #c83242;
@@ -383,8 +386,8 @@
   background: #d5b37b;
 }
 .pairCount .lit {
-  background: #09aa92;
-  border-color: #13756d;
+  background: #ffc449;
+  border-color: #97581a;
 }
 .questLesson article .columns > div {
   display: grid;
@@ -687,7 +690,21 @@
   background: var(--card);
   padding: 9px 19px;
 }
-.questLesson footer:not(.good, .bad) .primary:enabled {
+.questLesson footer.good {
+  background: #fff0cd;
+  color: #653611;
+  border-color: #d29a44;
+}
+[data-theme="dark"] .questLesson footer.good {
+  background: #30221e;
+  color: #ffe6ae;
+  border-color: #cd9548;
+}
+.questLesson footer.good .feedback span {
+  color: #52230e;
+  background: #ffd47a;
+}
+.questLesson footer:not(.bad) .primary:enabled {
   background: linear-gradient(#c93c42, #971e32);
   color: #fff2cd;
   border: 1px solid #e9b859;
